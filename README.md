@@ -24,6 +24,8 @@
 
 ## Инструкция по развертыванию
 
+``git clone https://github.com/whflf/SpadeIterativeAveraging.git``
+
 ### 1. Создание виртуального окружения
 Находясь в корневой директории проекта (`SpadeIterativeAveraging`), выполните команду:
 
