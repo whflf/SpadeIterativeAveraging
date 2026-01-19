@@ -51,7 +51,7 @@ if __name__ == "__main__":
                 print_table_row(printed)
                 printed += 1
 
-            if all(a.converged for a in agents):
+            if agents[0].iteration >= ITERATIONS:
                 while printed < len(iterations_table):
                     print_table_row(printed)
                     printed += 1
@@ -61,24 +61,20 @@ if __name__ == "__main__":
                 break
             await asyncio.sleep(0.5)
 
-        found = False
         print('=' * 100)
-        for a in agents:
-            if a.converged:
-                found = True
-        if not found:
-            print("No agent converged within 300 seconds :(")
 
         total_msgs = sum(a.msgs_sent for a in agents)
         total_arith = sum(a.arith_ops for a in agents)
         total_mem_cells = sum(a.memory_cells for a in agents)
         total_time = asyncio.get_event_loop().time() - t0
         max_iterations = max(a.iteration for a in agents)
+        average_computed = sum(a.value for a in agents) / len(agents)
+
         print("Total msgs sent (agent->agent + final to center):", total_msgs)
         print("Total arithmetic ops (+,-,*,/):", total_arith)
         print("Total memory cells:", total_mem_cells)
-        print("Total converging time:", total_time)
         print("Iterations past:", max_iterations)
+        print("Computed average:", average_computed)
 
 
     asyncio.run(start_all())
